@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausio validation</title>
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ <div class="links" id="links"><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="method.html">Method</a><a href="validation.html" aria-current=page>Validation</a><a href="colab.html">Use in Colab</a><a class="btn go" href="download.html">Download</a></div>
+</div></nav>
+
+<style>
+.vtop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px);align-items:start}
+.big{font-size:clamp(80px,12vw,150px);font-weight:600;letter-spacing:-.05em;line-height:.85;margin-top:26px}.big span{color:var(--accent)}
+#vc{width:100%;height:330px;display:block}
+.legendv{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legendv i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tbl{margin-top:36px}
+@media(max-width:900px){.vtop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band pagehead"><div class="in vtop">
+ <div>
+  <span class="crumb">Validation</span>
+  <h1>Checked against the OECD</h1>
+  <div class="big">16<span>/</span>16</div>
+  <p class="lede">Official PISA mean scores for Portugal, reproduced from the public-use files in every cycle from 2000 to 2025. Where the OECD publishes four decimals (PISA 2025), the mean and the standard error match to four decimals.</p>
+  <p class="lede" style="font-size:15px">This check covers means for Portugal. Other statistics and PIAAC have not yet been compared with published values. The download includes the comparison table, the script that produces it and the automated tests.</p>
+ </div>
+ <div class="card">
+  <h3>Plausio against the published value</h3>
+  <div class="chips" role="group" aria-label="Domain" style="margin-top:14px"><button class="chip" aria-pressed="true" data-d="MATH">Mathematics</button><button class="chip" aria-pressed="false" data-d="READ">Reading</button><button class="chip" aria-pressed="false" data-d="SCIE">Science</button></div>
+  <svg id="vc" role="img" aria-label="OECD and Plausio means by cycle"></svg>
+  <div class="legendv"><span><i style="background:transparent;border:2px solid currentColor"></i>OECD published</span><span><i style="background:#ff4f00"></i>Plausio</span></div>
+ </div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>All 16 comparisons</h2>
+ <div class="scroll tbl"><table class="stack">
+  <thead><tr><th>Cycle</th><th>Domain</th><th>OECD mean</th><th>Plausio mean</th><th>OECD SE</th><th>Plausio SE</th><th>Students</th><th>Match</th></tr></thead>
+  <tbody>
+<tr><td>2000</td><td>Mathematics</td><td>454</td><td>453.7</td><td><span class=muted>–</span></td><td>4.08</td><td>2,545</td><td class=ok>✓</td></tr>
+<tr><td>2000</td><td>Reading</td><td>470</td><td>470.2</td><td><span class=muted>–</span></td><td>4.52</td><td>4,585</td><td class=ok>✓</td></tr>
+<tr><td>2003</td><td>Mathematics</td><td>466</td><td>466.0</td><td><span class=muted>–</span></td><td>3.40</td><td>4,608</td><td class=ok>✓</td></tr>
+<tr><td>2006</td><td>Mathematics</td><td>466</td><td>466.2</td><td><span class=muted>–</span></td><td>3.07</td><td>5,109</td><td class=ok>✓</td></tr>
+<tr><td>2006</td><td>Science</td><td>474</td><td>474.3</td><td><span class=muted>–</span></td><td>3.02</td><td>5,109</td><td class=ok>✓</td></tr>
+<tr><td>2009</td><td>Mathematics</td><td>487</td><td>486.9</td><td><span class=muted>–</span></td><td>2.91</td><td>6,298</td><td class=ok>✓</td></tr>
+<tr><td>2009</td><td>Reading</td><td>489</td><td>489.3</td><td><span class=muted>–</span></td><td>3.07</td><td>6,298</td><td class=ok>✓</td></tr>
+<tr><td>2012</td><td>Mathematics</td><td>487</td><td>487.1</td><td><span class=muted>–</span></td><td>3.81</td><td>5,722</td><td class=ok>✓</td></tr>
+<tr><td>2015</td><td>Mathematics</td><td>492</td><td>491.6</td><td><span class=muted>–</span></td><td>2.49</td><td>7,325</td><td class=ok>✓</td></tr>
+<tr><td>2018</td><td>Mathematics</td><td>492</td><td>492.5</td><td><span class=muted>–</span></td><td>2.68</td><td>5,932</td><td class=ok>✓</td></tr>
+<tr><td>2022</td><td>Mathematics</td><td>472</td><td>471.9</td><td><span class=muted>–</span></td><td>2.35</td><td>6,793</td><td class=ok>✓</td></tr>
+<tr><td>2022</td><td>Reading</td><td>477</td><td>476.6</td><td><span class=muted>–</span></td><td>2.66</td><td>6,793</td><td class=ok>✓</td></tr>
+<tr><td>2022</td><td>Science</td><td>484</td><td>484.4</td><td><span class=muted>–</span></td><td>2.56</td><td>6,793</td><td class=ok>✓</td></tr>
+<tr><td>2025</td><td>Mathematics</td><td>459.9430</td><td>459.9430</td><td>3.4548</td><td>3.4548</td><td>6,945</td><td class=ok>✓</td></tr>
+<tr><td>2025</td><td>Reading</td><td>462.0274</td><td>462.0274</td><td>3.2281</td><td>3.2281</td><td>6,945</td><td class=ok>✓</td></tr>
+<tr><td>2025</td><td>Science</td><td>481.7160</td><td>481.7160</td><td>3.5177</td><td>3.5177</td><td>6,945</td><td class=ok>✓</td></tr>
+  </tbody></table></div>
+ <p class="lede" style="font-size:14.5px">OECD means for 2000 to 2022 are published rounded to whole points, and their standard errors were not part of this comparison. Sources: OECD PISA results volumes and country notes for each cycle; PISA 2025 Results, Volume I, Annex B1.</p>
+</div></section>
+<section class="band cta"><div class="in">
+ <div><h2>Use the same engine for your analysis</h2><p class="lede">Download Plausio, run the estimates you need and check any figure against the OECD tables with the built-in comparison.</p></div>
+ <div class="acts"><a class="btn black" href="download.html">Download for free</a><a class="btn ghost" href="method.html">Read the method</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:44px 28px"><div class="in">
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
+ <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+</div></footer>
+<script>
+{const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
+
+{const V=[{"c": 2000, "d": "MATH", "o": 454.0, "a": 453.7387, "dec": 0}, {"c": 2000, "d": "READ", "o": 470.0, "a": 470.1546, "dec": 0}, {"c": 2003, "d": "MATH", "o": 466.0, "a": 466.0167, "dec": 0}, {"c": 2006, "d": "MATH", "o": 466.0, "a": 466.161, "dec": 0}, {"c": 2006, "d": "SCIE", "o": 474.0, "a": 474.3059, "dec": 0}, {"c": 2009, "d": "MATH", "o": 487.0, "a": 486.8883, "dec": 0}, {"c": 2009, "d": "READ", "o": 489.0, "a": 489.3349, "dec": 0}, {"c": 2012, "d": "MATH", "o": 487.0, "a": 487.0632, "dec": 0}, {"c": 2015, "d": "MATH", "o": 492.0, "a": 491.627, "dec": 0}, {"c": 2018, "d": "MATH", "o": 492.0, "a": 492.4874, "dec": 0}, {"c": 2022, "d": "MATH", "o": 472.0, "a": 471.9105, "dec": 0}, {"c": 2022, "d": "READ", "o": 477.0, "a": 476.5886, "dec": 0}, {"c": 2022, "d": "SCIE", "o": 484.0, "a": 484.3735, "dec": 0}, {"c": 2025, "d": "MATH", "o": 459.943, "a": 459.943, "dec": 4}, {"c": 2025, "d": "READ", "o": 462.0274, "a": 462.0274, "dec": 4}, {"c": 2025, "d": "SCIE", "o": 481.716, "a": 481.716, "dec": 4}];const NS='http://www.w3.org/2000/svg',svg=document.getElementById('vc');let dom='MATH';
+const chips=[...document.querySelectorAll('[data-d]')];chips.forEach(c=>c.onclick=()=>{dom=c.dataset.d;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+function draw(){svg.innerHTML='';const d=V.filter(r=>r.d===dom);const W=svg.clientWidth||600,H=330,L=44,R=14,T=16,B=40;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const ys=d.flatMap(r=>[r.o,r.a]);let lo=Math.floor((Math.min(...ys)-8)/10)*10,hi=Math.ceil((Math.max(...ys)+8)/10)*10;
+ const cyc=[2000,2003,2006,2009,2012,2015,2018,2022,2025];const x=c=>L+(cyc.indexOf(c)+.5)*(W-L-R)/cyc.length,y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ for(let g=lo;g<=hi;g+=10){mk('line',{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:'currentColor',opacity:.12});const t=mk('text',{x:L-8,y:y(g)+4,'text-anchor':'end','font-size':12,fill:'currentColor',opacity:.65});t.textContent=g}
+ cyc.forEach(c=>{const t=mk('text',{x:x(c),y:H-14,'text-anchor':'middle','font-size':12,fill:'currentColor',opacity:d.some(r=>r.c===c)?.8:.3});t.textContent=W<480?("'"+String(c).slice(2)):c});
+ d.forEach(r=>{mk('circle',{cx:x(r.c),cy:y(r.o),r:9,fill:'none',stroke:'currentColor','stroke-width':2});mk('circle',{cx:x(r.c),cy:y(r.a),r:4.5,fill:'#ff4f00'});
+  const t=mk('text',{x:x(r.c),y:y(r.o)-15,'text-anchor':'middle','font-size':12,fill:'currentColor'});t.textContent=r.dec?r.o.toFixed(1):r.o});
+ if(!d.length){const t=mk('text',{x:W/2,y:H/2,'text-anchor':'middle',fill:'currentColor'});t.textContent='No published value in this comparison'}}
+const valObs=new ResizeObserver(draw);valObs.observe(svg);}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausio how it works</title>
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ <div class="links" id="links"><a href="how-it-works.html" aria-current=page>How it works</a><a href="charts.html">Charts</a><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="colab.html">Use in Colab</a><a class="btn go" href="download.html">Download</a></div>
+</div></nav>
+
+<style>
+.walk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:36px}
+.stepbtn{display:block;width:100%;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;cursor:pointer;color:var(--ink);font:inherit}
+.stepbtn b{display:block;font-size:18px}.stepbtn span{color:var(--soft);font-size:15px}
+.stepbtn[aria-selected=true]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.app{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -40px #0007}
+.app .bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.app .bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}.app .bar span{margin-left:10px;font-size:13px;color:var(--soft)}
+.app .body{display:grid;grid-template-columns:170px minmax(0,1fr);min-height:420px}
+.app aside{border-right:1px solid var(--line);padding:16px;font-size:13.5px;color:var(--soft)}
+.app aside b{color:var(--ink);display:block;margin-bottom:10px;font-size:15px}
+.app aside p{margin:7px 0}.app aside .on{color:var(--ink);font-weight:600}
+.app main{padding:18px}
+.tabsrow{display:flex;gap:16px;border-bottom:1px solid var(--line);font-size:13.5px;margin-bottom:16px;color:var(--soft);flex-wrap:wrap}
+.tabsrow span{padding-bottom:8px}.tabsrow .on{color:var(--ink);border-bottom:2px solid var(--accent);font-weight:600}
+.field{margin-bottom:12px}.field label{display:block;font-size:12.5px;color:var(--soft);margin-bottom:4px}
+.field div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:var(--bg)}
+.fake-btn{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
+.mini{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}.mini td,.mini th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}.mini td:first-child,.mini th:first-child{text-align:left}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px}
+.app img{border-radius:8px;border:1px solid var(--line);background:#fff}
+.pane{display:none}.pane.on{display:block}
+.sample{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:900px){.walk{grid-template-columns:minmax(0,1fr)}.app .body{grid-template-columns:minmax(0,1fr)}.app aside{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band pagehead"><div class="in">
+ <span class="crumb">How it works</span>
+ <h1>From file to figure in three tabs</h1>
+ <p class="lede">Plausio reads the file, recognises the survey design and fills in sensible defaults, so the usual analysis takes a few clicks. Choose a step to see it.</p>
+ <div class="walk" role="tablist" aria-label="Steps">
+  <div>
+   <button class="stepbtn" role="tab" aria-selected="true" data-p="p1" id="t1"><b>Load the data</b><span>Open a public-use file or try the example dataset.</span></button>
+   <button class="stepbtn" role="tab" aria-selected="false" data-p="p2" id="t2"><b>Compute the estimates</b><span>Choose a statistic and the groups; filters are optional.</span></button>
+   <button class="stepbtn" role="tab" aria-selected="false" data-p="p3" id="t3"><b>Make the chart</b><span>A chart appears at once; refine it and export.</span></button>
+  </div>
+  <div class="app" aria-label="Plausio window">
+   <div class="bar"><i></i><i></i><i></i><span>Plausio</span></div>
+   <div class="body">
+    <aside><b>Plausio</b><p id="s1">✓ 1. Load data</p><p id="s2">2. Estimate</p><p id="s3">3. Make a chart</p></aside>
+    <main>
+     <div class="pane on" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="tabsrow"><span>Start</span><span class="on">1 · Data</span><span>2 · Estimate</span><span>3 · Chart</span></div>
+      <div class="field"><label>File</label><div>PISA 2025 student file, Portugal</div></div>
+      <div class="field"><label>Detected design</label><div>PISA: final weight W_FSTUWT, 80 replicate weights, BRR with Fay's adjustment (k = 0.5)</div></div>
+      <div class="field"><label>Plausible values</label><div>MATH (10) · READ (10) · SCIE (10)</div></div>
+      <table class="mini"><tr><th>Variable</th><th>Valid</th><th>% missing</th></tr><tr><td>ESCS</td><td>6,590</td><td>5.1</td></tr><tr><td>ST004D01T (gender)</td><td>6,945</td><td>0.0</td></tr><tr><td>Replicate weights</td><td>6,945</td><td>0.0</td></tr></table>
+      <p class="sample">Illustration of the app; figures from the PISA 2025 file for Portugal.</p>
+     </div>
+     <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2">
+      <div class="tabsrow"><span>Start</span><span>1 · Data</span><span class="on">2 · Estimate</span><span>3 · Chart</span></div>
+      <div class="two"><div>
+       <div class="field"><label>Statistic</label><div>Mean</div></div>
+       <div class="field"><label>Variable</label><div>MATH (plausible values)</div></div>
+       <div class="field"><label>Compute separately by</label><div>CNT</div></div>
+       <span class="fake-btn">Compute</span></div>
+       <div><table class="mini"><tr><th>CNT</th><th>Estimate</th><th>SE</th><th>95% CI</th></tr><tr><td>Country A</td><td>495.5</td><td>3.0</td><td>489.6–501.4</td></tr><tr><td>Country B</td><td>478.1</td><td>4.3</td><td>469.7–486.6</td></tr><tr><td>Country C</td><td>479.1</td><td>6.7</td><td>465.9–492.3</td></tr><tr><td>Average</td><td>483.3</td><td>1.8</td><td>479.9–486.8</td></tr></table></div></div>
+      <p class="sample">Simulated example data.</p>
+     </div>
+     <div class="pane" id="p3" role="tabpanel" aria-labelledby="t3">
+      <div class="tabsrow"><span>Start</span><span>1 · Data</span><span>2 · Estimate</span><span class="on">3 · Chart</span></div>
+      <div class="two"><div>
+       <div class="field"><label>Chart type</label><div>Points with confidence intervals</div></div>
+       <div class="field"><label>Highlight</label><div>Country C</div></div>
+       <div class="field"><label>Format</label><div>PDF (vector) · 300 dpi</div></div>
+       <span class="fake-btn">Download figure</span></div>
+       <img src="img/dot.png" alt="Ranking chart with confidence intervals"></div>
+      <p class="sample">Simulated example data.</p>
+     </div>
+    </main>
+   </div>
+  </div>
+ </div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="in grid3">
+ <div class="card"><h3>Sensible defaults</h3><p>The country variable, the plausible values and the international average are picked for you, and the first chart is a sorted ranking with confidence intervals.</p></div>
+ <div class="card"><h3>Missing values in view</h3><p>Each dataset shows valid cases and the percentage missing for every variable, and lets you mark codes such as 97 or 99 as missing.</p></div>
+ <div class="card"><h3>Filters that combine</h3><p>Keep one country, girls only, or students within an ESCS range. Conditions combine, in estimates and in charts.</p></div>
+</div></section>
+<section class="band cta"><div class="in">
+ <div><h2>Ready to try it?</h2><p class="lede">The download includes an example dataset, so you can follow these three steps before opening your own files.</p></div>
+ <div class="acts"><a class="btn black" href="download.html">Download for free</a><a class="btn ghost" href="charts.html">Browse the charts</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:44px 28px"><div class="in">
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
+ <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+</div></footer>
+<script>
+{const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
+
+{const tabs=[...document.querySelectorAll('.stepbtn')];
+function show(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);document.getElementById(t.dataset.p).classList.toggle('on',i===j)});
+ ['s1','s2','s3'].forEach((s,j)=>{const e=document.getElementById(s);e.className=j===i?'on':'';e.textContent=(j<i||j===0&&i>0?'✓ ':(j===i&&j===0?'✓ ':''))+e.textContent.replace(/^✓ /,'')})}
+tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();show((i+1)%3);tabs[(i+1)%3].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();show((i+2)%3);tabs[(i+2)%3].focus()}}});}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausio charts</title>
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ <div class="links" id="links"><a href="how-it-works.html">How it works</a><a href="charts.html" aria-current=page>Charts</a><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="colab.html">Use in Colab</a><a class="btn go" href="download.html">Download</a></div>
+</div></nav>
+
+<style>
+.filters{margin-top:28px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+.cg button{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.cg button:hover{transform:translateY(-3px);border-color:var(--ink)}.cg button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cg img{border-radius:10px;background:#fff;aspect-ratio:16/9.5;object-fit:contain}
+.cg b{font-size:17px;margin:12px 6px 2px}.cg span{color:var(--soft);font-size:14.5px;margin:0 6px 6px}
+.cg [hidden]{display:none}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(1100px,94vw);width:100%;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000b}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+dialog img{background:#fff;width:100%}dialog p{padding:14px 18px;color:var(--soft)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.nav2{display:flex;gap:8px}
+.opts{margin-top:36px}
+</style>
+<header class="band pagehead"><div class="in">
+ <span class="crumb">Charts</span>
+ <h1>17 chart types, ready for print</h1>
+ <p class="lede">Legible in greyscale, consistent typography, sized to one or two columns of an A4 page, a journal page or a slide. Choose what you want to show, then open any chart to see it large.</p>
+ <div class="chips filters" role="group" aria-label="Filter charts"><button class="chip" aria-pressed="true" data-f="all">All 17</button><button class="chip" aria-pressed="false" data-f="compare">Compare groups</button><button class="chip" aria-pressed="false" data-f="trends">Trends</button><button class="chip" aria-pressed="false" data-f="distributions">Distributions</button><button class="chip" aria-pressed="false" data-f="relationships">Relationships</button><button class="chip" aria-pressed="false" data-f="structure">Structure</button></div>
+ <div class="cg" id="cg"><button data-k="bar" data-g="compare" aria-label="Open Bars"><img src="img/bar.png" alt="Bars chart example" loading="lazy"><b>Bars</b><span>Compare values across countries or groups; grouped, stacked, 100% or lollipop.</span></button><button data-k="dot" data-g="compare" aria-label="Open Points with confidence intervals"><img src="img/dot.png" alt="Points with confidence intervals chart example" loading="lazy"><b>Points with confidence intervals</b><span>Rankings and forest plots, sorted, with one country highlighted.</span></button><button data-k="dumbbell" data-g="compare" aria-label="Open Dumbbell"><img src="img/dumbbell.png" alt="Dumbbell chart example" loading="lazy"><b>Dumbbell</b><span>The gap between two groups in each country, with its size.</span></button><button data-k="waterfall" data-g="structure" aria-label="Open Waterfall"><img src="img/waterfall.png" alt="Waterfall chart example" loading="lazy"><b>Waterfall</b><span>How parts add up to a total, as in a decomposition of a gap.</span></button><button data-k="line" data-g="trends" aria-label="Open Lines with bands"><img src="img/line.png" alt="Lines with bands chart example" loading="lazy"><b>Lines with bands</b><span>Trends across cycles with confidence bands and labels at the end.</span></button><button data-k="slope" data-g="trends" aria-label="Open Slope"><img src="img/slope.png" alt="Slope chart example" loading="lazy"><b>Slope</b><span>Change between two cycles for each country.</span></button><button data-k="heatmap" data-g="structure" aria-label="Open Heatmap"><img src="img/heatmap.png" alt="Heatmap chart example" loading="lazy"><b>Heatmap</b><span>A table coloured by value, such as country by cycle.</span></button><button data-k="hist" data-g="distributions" aria-label="Open Histogram"><img src="img/hist.png" alt="Histogram chart example" loading="lazy"><b>Histogram</b><span>Weighted distributions built from all plausible values.</span></button><button data-k="density" data-g="distributions" aria-label="Open Density"><img src="img/density.png" alt="Density chart example" loading="lazy"><b>Density</b><span>Smooth weighted distributions compared across groups.</span></button><button data-k="ridgeline" data-g="distributions" aria-label="Open Ridgeline"><img src="img/ridgeline.png" alt="Ridgeline chart example" loading="lazy"><b>Ridgeline</b><span>Many distributions stacked, sorted by median.</span></button><button data-k="box" data-g="distributions" aria-label="Open Box plot"><img src="img/box.png" alt="Box plot chart example" loading="lazy"><b>Box plot</b><span>Weighted quartiles and whiskers by group.</span></button><button data-k="violin" data-g="distributions" aria-label="Open Violin"><img src="img/violin.png" alt="Violin chart example" loading="lazy"><b>Violin</b><span>The full shape of each distribution.</span></button><button data-k="split_violin" data-g="distributions" aria-label="Open Split violin"><img src="img/split_violin.png" alt="Split violin chart example" loading="lazy"><b>Split violin</b><span>Two groups, half and half, in one violin.</span></button><button data-k="raincloud" data-g="distributions" aria-label="Open Raincloud"><img src="img/raincloud.png" alt="Raincloud chart example" loading="lazy"><b>Raincloud</b><span>Density, box and individual points together.</span></button><button data-k="scatter" data-g="relationships" aria-label="Open Scatter"><img src="img/scatter.png" alt="Scatter chart example" loading="lazy"><b>Scatter</b><span>Relationships with a fitted line and confidence band.</span></button><button data-k="corrmatrix" data-g="relationships" aria-label="Open Correlation matrix"><img src="img/corrmatrix.png" alt="Correlation matrix chart example" loading="lazy"><b>Correlation matrix</b><span>Weighted correlations between several variables.</span></button><button data-k="network" data-g="structure" aria-label="Open Network"><img src="img/network.png" alt="Network chart example" loading="lazy"><b>Network</b><span>Links between items, such as keyword co-occurrence.</span></button></div>
+ <p class="lede" style="font-size:14.5px">Examples use simulated data, except the Portugal trend on the method and validation pages.</p>
+</div></header>
+<section class="band" style="padding-top:0"><div class="in grid3 opts">
+ <div class="card"><h3>Highlight and compare</h3><p>Mark your country in the accent colour, set the average as reference, sort, add a reference line and value labels.</p></div>
+ <div class="card"><h3>Five styles, any size</h3><p>Academic, colour-blind safe, greyscale, modern or vivid; one or two A4 columns, journal width, slide or custom size in centimetres.</p></div>
+ <div class="card"><h3>Every format, reproducible</h3><p>PNG, JPEG and TIFF up to 1200 dpi; SVG, PDF and EPS in vector; and a settings file that recreates the chart exactly.</p></div>
+</div></section>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><b id="dt"></b><div class="nav2"><button class="x" id="dp" aria-label="Previous">←</button><button class="x" id="dn" aria-label="Next">→</button><button class="x" id="dc" aria-label="Close">✕</button></div></div><img id="di" alt=""><p id="dd"></p></dialog>
+<section class="band cta"><div class="in">
+ <div><h2>Make these with your own data</h2><p class="lede">Every chart on this page takes a few clicks in Plausio, from the estimates or straight from the raw data.</p></div>
+ <div class="acts"><a class="btn black" href="download.html">Download for free</a><a class="btn ghost" href="how-it-works.html">See how it works</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:44px 28px"><div class="in">
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
+ <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+</div></footer>
+<script>
+{const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
+
+{const chips=[...document.querySelectorAll('.filters .chip')],cards=[...document.querySelectorAll('#cg button')];
+chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;cards.forEach(b=>b.hidden=!(f==='all'||b.dataset.g===f))});
+const dlg=document.getElementById('dlg');let cur=0;
+function open(i){const vis=cards.filter(b=>!b.hidden);cur=Math.max(0,Math.min(i,vis.length-1));const b=vis[cur];
+ document.getElementById('di').src=b.querySelector('img').src;document.getElementById('di').alt=b.querySelector('img').alt;
+ document.getElementById('dt').textContent=b.querySelector('b').textContent;document.getElementById('dd').textContent=b.querySelector('span').textContent;
+ if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}}
+cards.forEach(b=>b.onclick=()=>open(cards.filter(x=>!x.hidden).indexOf(b)));
+document.getElementById('dc').onclick=()=>dlg.close();
+document.getElementById('dp').onclick=()=>open(cur-1);document.getElementById('dn').onclick=()=>open(cur+1);
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
+
+</script>
+</body>
+</html>

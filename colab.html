@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausio in Google Colab</title>
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ <div class="links" id="links"><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="colab.html" aria-current=page>Use in Colab</a><a class="btn go" href="download.html">Download</a></div>
+</div></nav>
+
+<style>
+.cpage .in{max-width:980px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:18px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}.steps span{color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.three div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.three b{display:block;margin-bottom:6px}.three p{color:var(--soft);margin:0;font-size:15.5px}
+.datab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.datab div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.datab b{display:block;margin-bottom:6px}.datab p{color:var(--soft);margin:0;font-size:15.5px}
+.datab code{overflow-wrap:anywhere}
+.heroactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:800px){.three,.datab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band pagehead cpage"><div class="in">
+ <span class="crumb">Google Colab</span>
+ <h1>Use Plausio in your browser</h1>
+ <p class="lede">No installation and no code. Google Colab runs Plausio on a free Google machine; all you need is a Google account. Five steps, about two minutes.</p>
+ <div class="heroactions"><a class="btn go" href="https://colab.research.google.com/github/PlausioLSA/PlausioLSA.github.io/blob/main/plausio.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="btn" href="download.html">Install on your computer instead</a></div>
+</div></header>
+<section class="band cpage" style="padding-top:0"><div class="in">
+ <h2>Step by step</h2>
+ <ol class="steps">
+  <li><div><b>Open the notebook</b><span>Click <i>Open in Colab</i> above. Colab opens in a new tab with a ready-made notebook.</span></div></li>
+  <li><div><b>Sign in</b><span>Use any Google account (a Gmail address works).</span></div></li>
+  <li><div><b>Click ▶ next to “Start Plausio”</b><span>The first time, Colab warns that the notebook was not written by Google. Click <i>Run anyway</i>.</span></div></li>
+  <li><div><b>Wait about 30 seconds</b><span>Colab installs Plausio. Nothing is installed on your computer.</span></div></li>
+  <li><div><b>Use it</b><span>Plausio appears under the cell. For a bigger view, click <i>Open Plausio in a new tab</i>. From here everything is point and click: 1 · Data, 2 · Estimate, 3 · Chart.</span></div></li>
+ </ol>
+ <h2 style="margin-top:48px">Your data</h2>
+ <div class="datab">
+  <div><b>Small files</b><p>Excel, CSV, or a file for one country: load them directly in 1 · Data.</p></div>
+  <div><b>Large files</b><p>Put the file in your Google Drive first. In the notebook, click ▶ next to “Connect Google Drive” and allow access. Then type the file's path in 1 · Data, for example <code>/content/drive/MyDrive/PISA/CY08MSP_STU_QQQ.sav</code>.</p></div>
+ </div>
+ <h2 style="margin-top:48px">Good to know</h2>
+ <div class="three">
+  <div><b>Save your results</b><p>The Colab machine is temporary and switches off after a while without use. Download your charts and tables before you close the tab.</p></div>
+  <div><b>Where your data go</b><p>In Colab your files are processed on Google's servers, under Google's terms. Fine for the public-use files; for restricted data, install Plausio on your computer.</p></div>
+  <div><b>Memory</b><p>Free Colab has about 12 GB of memory. With a large PISA file, choose only the variables you need in 1 · Data.</p></div>
+ </div>
+</div></section>
+<section class="band cta"><div class="in">
+ <div><h2>Prefer to keep your data on your computer?</h2><p class="lede">Install Plausio once with two lines in a terminal. It then opens in its own window and works offline.</p></div>
+ <div class="acts"><a class="btn black" href="download.html">Install Plausio</a><a class="btn ghost" href="method.html">Read the method</a></div>
+</div></section>
+<footer class="band" style="padding-block:44px 28px"><div class="in">
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
+ <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+</div></footer>
+<script>
+{const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
+
+</script>
+</body>
+</html>

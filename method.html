@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausio method</title>
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ <div class="links" id="links"><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="method.html" aria-current=page>Method</a><a href="validation.html">Validation</a><a href="colab.html">Use in Colab</a><a class="btn go" href="download.html">Download</a></div>
+</div></nav>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:36px}
+.sbtn{display:block;width:100%;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;cursor:pointer;color:var(--ink);font:inherit}
+.sbtn b{display:block;font-size:17px}.sbtn span{color:var(--soft);font-size:14.5px}
+.sbtn[aria-selected=true]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.stage h3{font-size:22px}.stage p{color:var(--soft);margin-top:8px}
+#ms{width:100%;height:230px;display:block;margin-top:14px}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.readout div{font-size:13.5px;color:var(--soft)}.readout b{display:block;font-size:22px;color:var(--ink);font-weight:600}
+.readout .hot b{color:var(--accent)}
+.f{font-family:"Cambria Math","Latin Modern Math",Georgia,serif;font-size:19px;background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:14px;overflow-x:auto;white-space:nowrap;color:var(--ink)}
+.limits{margin-top:24px;font-size:15px;color:var(--soft);max-width:90ch}.limits b{color:var(--ink)}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band pagehead"><div class="in">
+ <span class="crumb">Method</span>
+ <h1>How one standard error is built</h1>
+ <p class="lede">A walk through the estimate on the home page, Portugal's PISA 2025 mathematics mean, with the real numbers from the public-use file. Every statistic in Plausio follows the same four steps.</p>
+ <div class="ex">
+  <div role="tablist" aria-label="Steps of the estimate">
+   <button class="sbtn" role="tab" aria-selected="true" data-s="0"><b>Final weight</b><span>One plausible value, one weighted mean.</span></button>
+   <button class="sbtn" role="tab" aria-selected="false" data-s="1"><b>80 replicate weights</b><span>Recompute the mean 80 times.</span></button>
+   <button class="sbtn" role="tab" aria-selected="false" data-s="2"><b>10 plausible values</b><span>Repeat for each plausible value.</span></button>
+   <button class="sbtn" role="tab" aria-selected="false" data-s="3"><b>Rubin's rules</b><span>Combine both sources of uncertainty.</span></button>
+  </div>
+  <div class="stage" role="tabpanel" aria-live="polite">
+   <h3 id="mh"></h3><p id="mp"></p>
+   <svg id="ms" role="img" aria-label="Estimates on a score scale"></svg>
+   <div class="readout"><div id="r1"></div><div id="r2"></div><div id="r3" class="hot"></div></div>
+   <div class="f" id="mf"></div>
+  </div>
+ </div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>The rules, by study</h2>
+ <div class="grid2" style="margin-top:28px">
+  <div class="card"><h3>Sampling variance</h3><div class="f">V = c · Σ<sub>g</sub> (θ<sub>g</sub> − θ)²</div><p>PISA and TALIS: BRR with Fay's adjustment, c = 1 / (G(1 − k)²) with k = 0.5. PIAAC: c = (G − 1)/G for JK1, 1 for JK2, 1/G for BRR and 1/(G(1 − k)²) for Fay (k = 0.3 in Cycle 2), with each country's own number of replicates, read from VEMETHODN, VENREPS and VEFAYFA.</p></div>
+  <div class="card"><h3>Plausible values and averages</h3><div class="f">V = <span style="font-size:.9em">1/M</span> Σ V<sub>m</sub> + (1 + 1/M) · B</div><p>B is the variance between the M estimates. The average of countries is their simple mean, with SE = √(Σ SE²) / N, as in OECD publications. Cases missing on a variable used are left out of that estimate.</p></div>
+ </div>
+ <p class="limits"><b>Known limits.</b> Standard errors for comparisons between cycles do not include the OECD link error. PIAAC estimates have not yet been compared with published values. References: OECD (2009), <i>PISA Data Analysis Manual: SPSS</i>, 2nd ed.; OECD (2025), <i>Survey of Adult Skills 2023 Data Analysis Manual</i>; PISA, PIAAC and TALIS technical reports.</p>
+</div></section>
+<section class="band cta"><div class="in">
+ <div><h2>See it checked against the OECD</h2><p class="lede">The same procedure reproduces the official PISA means for Portugal in every cycle from 2000 to 2025.</p></div>
+ <div class="acts"><a class="btn black" href="validation.html">See the validation</a><a class="btn ghost" href="download.html">Download</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:44px 28px"><div class="in">
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
+ <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+</div></footer>
+<script>
+{const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
+
+{const D={"pv_means": [460.477, 460.067, 460.11, 459.367, 460.031, 459.775, 459.642, 460.153, 459.793, 460.015], "reps_pv1": [458.044, 458.36, 458.813, 461.28, 461.789, 459.532, 460.231, 461.705, 459.163, 459.583, 460.317, 461.165, 464.031, 463.639, 462.927, 461.898, 459.845, 460.978, 460.67, 459.048, 460.201, 463.593, 459.774, 456.344, 458.852, 461.226, 458.557, 458.838, 461.034, 461.814, 459.224, 457.002, 460.861, 459.911, 461.467, 462.739, 459.968, 463.204, 461.422, 459.457, 457.563, 460.112, 461.949, 459.54, 459.777, 456.374, 462.186, 461.868, 460.712, 459.715, 461.381, 463.019, 463.4, 462.707, 459.313, 460.163, 460.595, 461.578, 460.936, 459.818, 459.957, 462.577, 459.297, 457.905, 460.524, 463.184, 459.691, 459.264, 461.455, 457.622, 460.501, 459.306, 460.561, 462.889, 461.126, 457.222, 459.008, 460.394, 458.67, 459.437], "pv1": 460.477, "var_sampling": 11.8307, "var_between": 0.0954, "se": 3.4548, "mean": 459.943, "n": 6945};const NS='http://www.w3.org/2000/svg',svg=document.getElementById('ms');
+const vs=D.var_sampling,vb=D.var_between,se=D.se;
+const S=[
+ {h:'One plausible value, the final weight',p:'The first plausible value is averaged with each student\'s final weight, W_FSTUWT. That gives a point estimate, but no idea yet of its uncertainty.',r:[['Students',D.n.toLocaleString('en')],['Plausible value','1 of 10'],['Mean, PV1',D.pv1.toFixed(1)]],f:'θ = Σ w·y / Σ w'},
+ {h:'80 replicate weights',p:'The mean is recomputed 80 times, each with a replicate weight that mimics drawing a slightly different sample. How far these 80 estimates spread is the sampling variance.',r:[['Replicate estimates','80'],['Spread','from '+Math.min(...D.reps_pv1).toFixed(1)+' to '+Math.max(...D.reps_pv1).toFixed(1)],['Sampling variance',vs.toFixed(2)]],f:'V<sub>sampling</sub> = 1/(80 · 0.5²) · Σ (θ<sub>g</sub> − θ)²'},
+ {h:'10 plausible values',p:'Each student has ten plausible values for their score. The whole procedure is repeated for each, and the spread of the ten means is the measurement (imputation) variance.',r:[['Plausible values','10'],['Means','from '+Math.min(...D.pv_means).toFixed(1)+' to '+Math.max(...D.pv_means).toFixed(1)],['Between variance',vb.toFixed(3)]],f:'B = 1/9 · Σ (θ<sub>m</sub> − θ̄)²'},
+ {h:'Rubin\'s rules',p:'The final estimate is the average of the ten means. Its variance adds the average sampling variance and the between variance, inflated by 1 + 1/10. The square root is the standard error.',r:[['Mean',D.mean.toFixed(4)],['Variance',(vs+1.1*vb).toFixed(3)],['Standard error',se.toFixed(4)]],f:'SE = √( V̄<sub>sampling</sub> + (1 + 1/10) · B ) = '+se.toFixed(4)}];
+let cur=0;const btns=[...document.querySelectorAll('.sbtn')];
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+function draw(){svg.innerHTML='';const W=svg.clientWidth||600,H=230,pad=18,min=452,max=468,x=v=>pad+(v-min)/(max-min)*(W-2*pad),base=170;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ for(let v=min;v<=max;v++){const M=v%4===0;mk('line',{x1:x(v),x2:x(v),y1:base,y2:base+(M?16:8),stroke:'currentColor',opacity:M?.9:.45})}
+ mk('line',{x1:pad,x2:W-pad,y1:base,y2:base,stroke:'currentColor','stroke-width':1.5});
+ for(let v=min;v<=max;v+=4){const t=mk('text',{x:x(v),y:base+36,'text-anchor':'middle','font-size':13,fill:'currentColor',opacity:.75});t.textContent=v}
+ if(cur>=1){const bins={};D.reps_pv1.forEach(r=>{const b=Math.round(r*2)/2;bins[b]=(bins[b]||0)+1;mk('circle',{cx:x(b),cy:base-8-(bins[b]-1)*9,r:3.6,fill:'currentColor',opacity:cur===1?.55:.18})})}
+ if(cur>=2){D.pv_means.forEach((m,i)=>mk('rect',{x:x(m)-2,y:base-150+(i%5)*7,width:4,height:26,rx:2,fill:'#ff4f00',opacity:cur===2?.9:.4}))}
+ const est=cur===3?D.mean:D.pv1;
+ mk('line',{x1:x(est),x2:x(est),y1:base-160,y2:base+2,stroke:cur===3?'#ff4f00':'currentColor','stroke-width':3,'stroke-linecap':'round'});
+ if(cur===3){const lo=D.mean-1.96*se,hi=D.mean+1.96*se;mk('rect',{x:x(lo),y:base-160,width:x(hi)-x(lo),height:160,fill:'#ff4f00','fill-opacity':.1});
+  const t=mk('text',{x:x(hi)+6,y:base-140,'font-size':12.5,fill:'currentColor',opacity:.75});t.textContent='95% CI';if(x(hi)+60>W){t.setAttribute('x',x(lo)-6);t.setAttribute('text-anchor','end')}}
+ const lbl=mk('text',{x:x(est)+8,y:base-150,'font-size':12.5,fill:'currentColor',opacity:.8});lbl.textContent=cur===3?'final estimate':'PV1 estimate';if(x(est)+110>W){lbl.setAttribute('x',x(est)-8);lbl.setAttribute('text-anchor','end')}}
+function show(i){cur=i;btns.forEach((b,j)=>b.setAttribute('aria-selected',i===j));const s=S[i];
+ document.getElementById('mh').textContent=s.h;document.getElementById('mp').textContent=s.p;document.getElementById('mf').innerHTML=s.f;
+ ['r1','r2','r3'].forEach((id,j)=>{const e=document.getElementById(id);e.textContent=s.r[j][0];const b=document.createElement('b');b.textContent=s.r[j][1];e.prepend(b)});draw()}
+btns.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();show((i+1)%4);btns[(i+1)%4].focus()}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();show((i+3)%4);btns[(i+3)%4].focus()}}});
+const methodObs=new ResizeObserver(draw);methodObs.observe(svg);show(0);}
+
+</script>
+</body>
+</html>

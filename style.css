@@ -1,0 +1,68 @@
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#0d0e10,#eceef1);--soft:light-dark(#55595f,#a3a8b0);--line:light-dark(#cfd2d6,#2d3035);--deep:#0d0e10;--accent:#ff4f00;--tint:light-dark(#fff1ea,#2a1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5vw,60px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:19px;line-height:1.25}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,100px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);font-size:18px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.black{background:#111;border-color:#111;color:#fff}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card p{color:var(--soft);margin-top:8px}
+code{font-family:"Geist Mono",ui-monospace,Consolas,monospace;font-size:.9em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.more{display:inline-flex;gap:6px;align-items:center;margin-top:16px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px}
+.pagehead{padding-bottom:clamp(24px,3vw,40px)}
+.pagehead .crumb{color:var(--soft);font-size:15px;margin-bottom:14px;display:block}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+
+/* navigation */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;max-width:1240px}
+nav.top{padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:4px;align-items:center}
+.links a{text-decoration:none;font-size:15px;color:var(--soft);padding:8px 12px;border-radius:999px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.links a[aria-current=page]{color:var(--ink);background:var(--panel);font-weight:600}
+.links .btn{min-height:40px;padding:0 18px;font-size:14.5px;margin-left:8px;color:#fff}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:900px){.menu{display:block}.links{display:none;position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px) 18px}.links.open{display:flex}.links a{padding:12px 14px}.links .btn{margin:8px 0 0}}
+
+/* call to action band */
+.cta{background:var(--accent);color:#fff}
+.cta .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta .lede{color:#fff;opacity:.92}
+.cta .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.cta .btn.ghost{color:#fff;border-color:#ffffffaa}
+@media(max-width:860px){.cta .in{grid-template-columns:minmax(0,1fr)}.cta .acts{justify-content:flex-start}}
+
+/* footer */
+footer{background:var(--deep);color:#a3a8b0;font-size:14.5px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px}
+footer b{color:#eceef1}footer a{color:#d4d7dc;text-decoration:none;display:block;padding:3px 0}footer a:hover{color:#fff}
+footer .end{grid-column:1/-1;border-top:1px solid #2d3035;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+thead th{font-weight:600;font-size:13.5px;color:var(--soft)}
+td.ok{color:var(--accent);font-weight:700;text-align:center}.muted{color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+/* chips and tabs */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

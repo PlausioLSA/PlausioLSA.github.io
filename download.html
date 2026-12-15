@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plausio download</title>
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</a>
+ <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ <div class="links" id="links"><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="colab.html">Use in Colab</a><a class="btn go" href="download.html" aria-current=page>Download</a></div>
+</div></nav>
+
+<style>
+.dtop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.dcard{background:var(--deep);color:#eceef1;border-radius:22px;padding:clamp(22px,3vw,34px)}
+.dcard h3{font-size:24px}.dcard .btn{width:100%;margin-top:22px;min-height:58px;font-size:17px}
+.dcard code{background:#2a2d32;color:#eceef1;border-color:#3a3d42}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin-top:18px;font-size:15px;color:#a3a8b0}.dl b{color:#eceef1;font-weight:600}
+.ostabs{margin-top:28px}
+.osp{display:none;margin-top:18px}.osp.on{display:block}
+.osp ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.osp li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.osp li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;min-height:28px}details p{color:var(--soft);margin-top:10px}
+.cmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.cmd code{font-size:13.5px;padding:8px 10px;overflow-wrap:anywhere;max-width:100%}
+.have{margin-top:22px;color:var(--soft);font-size:15px}
+.cite{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.cite code{font-size:14px;padding:8px 10px}
+@media(max-width:900px){.dtop,.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band pagehead"><div class="in dtop">
+ <div>
+  <span class="crumb">Download</span>
+  <h1>Install in two minutes</h1>
+  <p class="lede">Copy two lines into a terminal, once. You do not need to install Python first, and no security warning appears. The first start downloads what Plausio needs (one to three minutes); after that it opens in seconds and works offline.</p>
+  <div class="chips ostabs" role="tablist" aria-label="Operating system"><button class="chip" role="tab" aria-selected="true" data-os="win">Windows</button><button class="chip" role="tab" aria-selected="false" data-os="mac">macOS</button><button class="chip" role="tab" aria-selected="false" data-os="lin">Linux</button><button class="chip" role="tab" aria-selected="false" data-os="colab">Google Colab</button></div>
+  <div class="osp on" id="win" role="tabpanel"><ol>
+   <li><span>Open <b>PowerShell</b>: press the Windows key, type <i>PowerShell</i> and press Enter.</span></li>
+   <li><span>Paste this line and press Enter. It installs uv, a small program that brings its own Python.
+    <span class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button class="chip cpy">Copy</button></span></span></li>
+   <li><span>Close PowerShell, open it again and type:
+    <span class="cmd"><code>uvx plausio</code><button class="chip cpy">Copy</button></span></span></li>
+   <li><span>Plausio opens in its own window. Next time, open PowerShell and type <code>uvx plausio</code> again.</span></li></ol></div>
+  <div class="osp" id="mac" role="tabpanel"><ol>
+   <li><span>Open <b>Terminal</b>: press Command + Space, type <i>Terminal</i> and press Enter.</span></li>
+   <li><span>Paste this line and press Enter. It installs uv, a small program that brings its own Python.
+    <span class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button class="chip cpy">Copy</button></span></span></li>
+   <li><span>Close Terminal, open it again and type:
+    <span class="cmd"><code>uvx plausio</code><button class="chip cpy">Copy</button></span></span></li>
+   <li><span>Plausio opens in its own window. Next time, open Terminal and type <code>uvx plausio</code> again.</span></li></ol></div>
+  <div class="osp" id="lin" role="tabpanel"><ol>
+   <li><span>In a terminal, install uv:
+    <span class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button class="chip cpy">Copy</button></span></span></li>
+   <li><span>Open a new terminal and start Plausio; it opens in your web browser:
+    <span class="cmd"><code>uvx plausio</code><button class="chip cpy">Copy</button></span></span></li></ol></div>
+  <div class="osp" id="colab" role="tabpanel"><ol>
+   <li><span>No installation and no code: click <a class="btn go" style="display:inline-flex;margin:4px 0" href="https://colab.research.google.com/github/PlausioLSA/PlausioLSA.github.io/blob/main/plausio.ipynb" target="_blank" rel="noopener">Open in Colab</a> and then the ▶ button. <a href="colab.html">Step-by-step guide</a>.</span></li>
+   <li><span>Or, in any notebook, run:
+    <span class="cmd"><code>!pip install plausio</code><button class="chip cpy">Copy</button></span>
+    <span class="cmd"><code>import plausio; plausio.colab()</code><button class="chip cpy">Copy</button></span></span></li>
+   <li><span>In Colab your files are processed on Google's machine, not on yours: fine for the public-use files, not for restricted data.</span></li></ol></div>
+  <p class="have">Already use Python 3.11 to 3.13? <code>pip install plausio</code> and then <code>plausio</code>.</p>
+ </div>
+ <aside class="dcard">
+  <h3>Plausio 0.9 beta</h3>
+  <p style="color:#a3a8b0;margin-top:8px">The same package for Windows, macOS and Linux, published on the Python Package Index (PyPI). It can also be used from Python code and in notebooks.</p>
+  <a class="btn go" href="https://pypi.org/project/plausio/">Plausio on PyPI</a>
+  <div class="dl"><b>Install</b><span><code>uvx plausio</code> or <code>pip install plausio</code></span><b>First start</b><span>about 300 MB of components, one to three minutes</span><b>Licence</b><span>MIT, free for any use</span><b>Requires</b><span>Windows 10 or later, a recent macOS, or Linux; internet on first start</span></div>
+  <p style="color:#a3a8b0;margin-top:18px;font-size:14.5px">The full source code is included in the package on PyPI (the .tar.gz file under "Download files").</p>
+ </aside>
+</div></header>
+
+<section class="band" id="faq" style="padding-top:0"><div class="in">
+ <h2>Questions</h2>
+ <div class="faq">
+  <details><summary>Do I need to know programming?</summary><p>No. You copy two lines into a terminal once; everything after that is point and click in the Plausio window.</p></details>
+  <details><summary>Is it safe to run?</summary><p>Yes. Plausio runs locally, uploads nothing and its full source code is in the package. It is installed with the standard Python tools (uv or pip) from the Python Package Index, so Windows and macOS show no "unrecognised developer" warning.</p></details>
+  <details><summary>Can I use it from Python or R?</summary><p>From Python, yes: <code>plausio.estimate()</code>, <code>plausio.chart()</code> and <code>plausio.save()</code> give the same results as the interface, in scripts and notebooks such as Google Colab. From R, export the results table and chart it in Plausio.</p></details>
+  <details><summary>How do I update it?</summary><p><code>uvx plausio@latest</code> starts the newest version; with pip, <code>pip install -U plausio</code>.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Plausio is open source under the MIT licence: use it, share it and adapt it, including in commercial work.</p></details>
+  <details><summary>Do my data go anywhere?</summary><p>No. Plausio runs on your computer in its own window. Files are read from your disk; nothing is uploaded. The exception is Google Colab, where the notebook runs on Google's machine.</p></details>
+  <details><summary>Can I chart results from SPSS, R or Stata?</summary><p>Yes. Load any table of results (Excel or CSV) and go straight to the chart tab.</p></details>
+  <details><summary>Which files does it read?</summary><p>The OECD public-use files of PISA, PIAAC and TALIS in SPSS or SAS format, plus Stata, Excel, CSV and Parquet.</p></details>
+  <details><summary>How are missing values handled?</summary><p>Each dataset lists the valid cases and the percentage missing for every variable. Codes such as 97 or 99 can be marked as missing, and cases missing on a variable used are left out of that estimate.</p></details>
+  <details><summary>How do I cite it?</summary><div class="cite"><code id="cit">Plausio (Version 0.9.1) [Computer software]. (2026). https://pypi.org/project/plausio/</code><button class="chip" id="cp">Copy</button></div></details>
+ </div>
+</div></section>
+<section class="band cta"><div class="in">
+ <div><h2>Questions or ideas?</h2><p class="lede">Plausio is in beta. Tell us what works, what does not and which charts or statistics you would like next.</p></div>
+ <div class="acts"><a class="btn black" href="index.html">Back to the home page</a><a class="btn ghost" href="method.html">Read the method</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:44px 28px"><div class="in">
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
+ <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+</div></footer>
+<script>
+{const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
+
+{const tabs=[...document.querySelectorAll('[data-os]')];
+function show(os){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.os===os));['win','mac','lin','colab'].forEach(id=>document.getElementById(id).classList.toggle('on',id===os))}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.os));
+const ua=navigator.userAgent;show(/Mac/.test(ua)?'mac':/Linux/.test(ua)&&!/Android/.test(ua)?'lin':'win');
+document.querySelectorAll('.cpy').forEach(b=>b.onclick=async()=>{const t=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)}catch(e){b.textContent='Select and copy'}});
+const cp=document.getElementById('cp');cp.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('cit').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy'}};}
+
+</script>
+</body>
+</html>
