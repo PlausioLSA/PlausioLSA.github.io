@@ -41,14 +41,25 @@
 @keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
 #scale .ptr{animation:drop .7s .2s both cubic-bezier(.2,.8,.2,1)}
 #scale .pv{animation:drop .5s both}
+.quick{margin:26px 0 6px;padding:20px 22px;border-radius:20px;background:var(--tint);border:1.5px solid var(--accent);display:grid;gap:6px;max-width:560px}
+.quick b{font-size:19px;letter-spacing:-.01em}
+.quick span{color:var(--soft);font-size:15.5px}
+.quick .qa{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:10px}
+.quick .qlink{color:var(--ink);font-weight:600}
+.quick+.acts{margin-top:18px}
 </style>
 <header class="band hero"><div class="in">
  <div>
   <h1>Correct estimates and clear charts for large-scale assessments</h1>
-  <p class="lede">Plausio handles final weights, replicate weights and plausible values for you, then turns the results into publication-ready figures. No code, and your data never leave your computer.</p>
+  <p class="lede">Plausio handles final weights, replicate weights and plausible values for you, then turns the results into publication-ready figures. No code needed.</p>
   <div class="studies"><span>PISA</span><span>PIAAC</span><span>TALIS</span></div>
-  <div class="acts"><a class="btn go" href="download.html">Download for free</a><a class="btn" href="how-it-works.html">See how it works</a></div>
-  <p class="meta">Free and open source (MIT) · Windows, macOS and Linux · version 0.9 beta</p>
+  <div class="quick">
+   <b>Want to use it without installing anything?</b>
+   <span>Open Plausio in Google Colab: one click, free with a Google account, ready in about a minute.</span>
+   <div class="qa"><a class="btn go" href="https://colab.research.google.com/github/PlausioLSA/PlausioLSA.github.io/blob/main/plausio.ipynb" target="_blank" rel="noopener">Open Plausio in Colab</a><a class="qlink" href="colab.html">Step by step</a></div>
+  </div>
+  <div class="acts"><a class="btn black" href="download.html">Download for free</a><a class="btn" href="how-it-works.html">See how it works</a></div>
+  <p class="meta">Free and open source (MIT) · Google Colab, Windows, macOS and Linux · version 0.9 beta</p>
  </div>
  <figure class="gauge" aria-label="Portugal's PISA 2025 mathematics mean on a score scale, with its 95% confidence interval and one estimate per plausible value">
   <div class="num">459.9<small>points</small></div>
@@ -69,8 +80,8 @@
  </div>
 </div></section>
 <section class="band cta"><div class="in">
- <div><h2>Try it on your own data</h2><p class="lede">Install Plausio with one command, then load the example dataset or your own PISA, PIAAC or TALIS file.</p></div>
- <div class="acts"><a class="btn black" href="download.html">Download for free</a><a class="btn ghost" href="method.html">Read the method</a></div>
+ <div><h2>Try it on your own data</h2><p class="lede">Open it in Google Colab with one click, or install it with one command. Then load the example dataset or your own PISA, PIAAC or TALIS file.</p></div>
+ <div class="acts"><a class="btn go" href="https://colab.research.google.com/github/PlausioLSA/PlausioLSA.github.io/blob/main/plausio.ipynb" target="_blank" rel="noopener">Open in Colab</a><a class="btn black" href="download.html">Download for free</a><a class="btn ghost" href="method.html">Read the method</a></div>
 </div></section>
 
 <footer class="band" style="padding-block:44px 28px"><div class="in">
