@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plausio validation</title>
-<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC and TALIS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
+<meta name="description" content="Plausio: free, open-source app for PISA, PIAAC, TALIS, TIMSS and PIRLS. Correct estimates with replicate weights and plausible values, and publication-ready charts, without code.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22h20' stroke='%23e9eaec' stroke-width='2'/%3E%3Cpath d='M16 7v15' stroke='%23ff4f00' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -30,10 +30,10 @@
 <header class="band pagehead"><div class="in vtop">
  <div>
   <span class="crumb">Validation</span>
-  <h1>Checked against the OECD</h1>
-  <div class="big">16<span>/</span>16</div>
-  <p class="lede">Official PISA mean scores for Portugal, reproduced from the public-use files in every cycle from 2000 to 2025. Where the OECD publishes four decimals (PISA 2025), the mean and the standard error match to four decimals.</p>
-  <p class="lede" style="font-size:15px">This check covers means for Portugal. Other statistics and PIAAC have not yet been compared with published values. The download includes the comparison table, the script that produces it and the automated tests.</p>
+  <h1>Checked against published results</h1>
+  <div class="big">907<span>/</span>924</div>
+  <p class="lede">Published estimates and standard errors from PISA, PIRLS, PIAAC, TALIS and TIMSS, reproduced from the public-use files to the precision in which they are published. The other 17 differ by at most 0.11 and have known causes (see below). The chart shows the 16 PISA means for Portugal, 2000 to 2025.</p>
+  <p class="lede" style="font-size:15px">The comparisons cover means, percentiles, percentages and standard errors. Decompositions and imputation are checked in the automated tests, not yet against published values. The download includes the official values with their sources, the scripts and the comparison tables.</p>
  </div>
  <div class="card">
   <h3>Plausio against the published value</h3>
@@ -43,7 +43,7 @@
  </div>
 </div></header>
 <section class="band" style="padding-top:0"><div class="in">
- <h2>All 16 comparisons</h2>
+ <h2>PISA, Portugal: all 16 comparisons</h2>
  <div class="scroll tbl"><table class="stack">
   <thead><tr><th>Cycle</th><th>Domain</th><th>OECD mean</th><th>Plausio mean</th><th>OECD SE</th><th>Plausio SE</th><th>Students</th><th>Match</th></tr></thead>
   <tbody>
@@ -60,11 +60,24 @@
 <tr><td>2022</td><td>Mathematics</td><td>472</td><td>471.9</td><td><span class=muted>–</span></td><td>2.35</td><td>6,793</td><td class=ok>✓</td></tr>
 <tr><td>2022</td><td>Reading</td><td>477</td><td>476.6</td><td><span class=muted>–</span></td><td>2.66</td><td>6,793</td><td class=ok>✓</td></tr>
 <tr><td>2022</td><td>Science</td><td>484</td><td>484.4</td><td><span class=muted>–</span></td><td>2.56</td><td>6,793</td><td class=ok>✓</td></tr>
-<tr><td>2025</td><td>Mathematics</td><td>459.9430</td><td>459.9430</td><td>3.4548</td><td>3.4548</td><td>6,945</td><td class=ok>✓</td></tr>
-<tr><td>2025</td><td>Reading</td><td>462.0274</td><td>462.0274</td><td>3.2281</td><td>3.2281</td><td>6,945</td><td class=ok>✓</td></tr>
-<tr><td>2025</td><td>Science</td><td>481.7160</td><td>481.7160</td><td>3.5177</td><td>3.5177</td><td>6,945</td><td class=ok>✓</td></tr>
+<tr><td>2025</td><td>Mathematics</td><td>460</td><td>459.9</td><td>–</td><td>3.45</td><td>6,945</td><td class=ok>✓</td></tr>
+<tr><td>2025</td><td>Reading</td><td>462</td><td>462.0</td><td>–</td><td>3.23</td><td>6,945</td><td class=ok>✓</td></tr>
+<tr><td>2025</td><td>Science</td><td>482</td><td>481.7</td><td>–</td><td>3.52</td><td>6,945</td><td class=ok>✓</td></tr>
   </tbody></table></div>
- <p class="lede" style="font-size:14.5px">OECD means for 2000 to 2022 are published rounded to whole points, and their standard errors were not part of this comparison. Sources: OECD PISA results volumes and country notes for each cycle; PISA 2025 Results, Volume I, Annex B1.</p>
+ <p class="lede" style="font-size:14.5px">OECD means are published rounded to whole points; their standard errors were not part of this comparison. Sources: OECD PISA results volumes and country notes for each cycle; PISA 2025 Results, Volume I.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Five studies</h2>
+ <div class="scroll tbl"><table class="stack">
+  <thead><tr><th>Study</th><th>What was compared</th><th>Published source</th><th>Matches</th></tr></thead>
+  <tbody>
+<tr><td>PISA 2015, 72 countries and economies</td><td>Science mean, 10th and 90th percentiles, with standard errors</td><td>NCES, Digest of Education Statistics 2017, Table 602.70; NCES PISA 2015 highlights</td><td>Means 72/72, SEs 72/72; percentiles 142/144, SEs 132/144 (largest difference 0.06)</td></tr>
+<tr><td>PIRLS 2021, 48 samples</td><td>Reading mean and standard error</td><td>PIRLS 2021 International Results in Reading, Exhibit 1.1</td><td>48/48, SEs 48/48</td></tr>
+<tr><td>PIAAC 2023, 30 countries and economies</td><td>Mean literacy, numeracy and adaptive problem solving</td><td>OECD (2024), Survey of Adult Skills 2023, Tables 2.1 to 2.3</td><td>90/90</td></tr>
+<tr><td>TALIS 2013, 32 systems</td><td>Teachers' average age and age groups, with standard errors</td><td>NCES, TALIS 2013 results, Table 1</td><td>127/127, SEs 127/127</td></tr>
+<tr><td>TIMSS 2019 and 2011, grade 4</td><td>Mathematics mean and standard error</td><td>TIMSS international reports</td><td>2019: 10/10, SEs 10/10; 2011: means 8/8, SEs 5/8 (the IEA used only the first plausible value for the sampling variance until 2011)</td></tr>
+  </tbody></table></div>
+ <p class="lede" style="font-size:14.5px">The PIRLS comparison found an error in version 0.9.12, which used 75 instead of 125 jackknife zones for PIRLS 2021 and gave standard errors that were too small; means were not affected. Version 0.9.13 fixes it.</p>
 </div></section>
 <section class="band cta"><div class="in">
  <div><h2>Use the same engine for your analysis</h2><p class="lede">Download Plausio, run the estimates you need and check any figure against the OECD tables with the built-in comparison.</p></div>
@@ -72,15 +85,15 @@
 </div></section>
 
 <footer class="band" style="padding-block:44px 28px"><div class="in">
- <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC and TALIS. Runs on your computer.</p></div>
+ <div><span class="logo" style="color:#eceef1"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22h20" stroke="var(--bg)" stroke-width="2"/><path d="M16 7v15" stroke="#ff4f00" stroke-width="3"/></svg>Plausio</span><p style="margin-top:12px;max-width:40ch">Free, open-source charts and estimates for PISA, PIAAC, TALIS, TIMSS and PIRLS. Runs on your computer.</p></div>
  <div><b>Product</b><a href="how-it-works.html">How it works</a><a href="charts.html">Charts</a><a href="colab.html">Use in Colab</a><a href="download.html">Download</a></div>
  <div><b>Trust</b><a href="method.html">Method</a><a href="validation.html">Validation</a><a href="download.html#faq">Questions</a><a href="privacy.html">Privacy</a></div>
- <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 15 December 2026</span></div>
+ <div class="end"><span><b>Plausio</b> · MIT Licence · version 0.9 beta</span><span>Last updated: 23 December 2026</span></div>
 </div></footer>
 <script>
 {const m=document.getElementById('menu'),l=document.getElementById('links');m.onclick=()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'✕':'☰'};}
 
-{const V=[{"c": 2000, "d": "MATH", "o": 454.0, "a": 453.7387, "dec": 0}, {"c": 2000, "d": "READ", "o": 470.0, "a": 470.1546, "dec": 0}, {"c": 2003, "d": "MATH", "o": 466.0, "a": 466.0167, "dec": 0}, {"c": 2006, "d": "MATH", "o": 466.0, "a": 466.161, "dec": 0}, {"c": 2006, "d": "SCIE", "o": 474.0, "a": 474.3059, "dec": 0}, {"c": 2009, "d": "MATH", "o": 487.0, "a": 486.8883, "dec": 0}, {"c": 2009, "d": "READ", "o": 489.0, "a": 489.3349, "dec": 0}, {"c": 2012, "d": "MATH", "o": 487.0, "a": 487.0632, "dec": 0}, {"c": 2015, "d": "MATH", "o": 492.0, "a": 491.627, "dec": 0}, {"c": 2018, "d": "MATH", "o": 492.0, "a": 492.4874, "dec": 0}, {"c": 2022, "d": "MATH", "o": 472.0, "a": 471.9105, "dec": 0}, {"c": 2022, "d": "READ", "o": 477.0, "a": 476.5886, "dec": 0}, {"c": 2022, "d": "SCIE", "o": 484.0, "a": 484.3735, "dec": 0}, {"c": 2025, "d": "MATH", "o": 459.943, "a": 459.943, "dec": 4}, {"c": 2025, "d": "READ", "o": 462.0274, "a": 462.0274, "dec": 4}, {"c": 2025, "d": "SCIE", "o": 481.716, "a": 481.716, "dec": 4}];const NS='http://www.w3.org/2000/svg',svg=document.getElementById('vc');let dom='MATH';
+{const V=[{"c": 2000, "d": "MATH", "o": 454.0, "a": 453.7387, "dec": 0}, {"c": 2000, "d": "READ", "o": 470.0, "a": 470.1546, "dec": 0}, {"c": 2003, "d": "MATH", "o": 466.0, "a": 466.0167, "dec": 0}, {"c": 2006, "d": "MATH", "o": 466.0, "a": 466.161, "dec": 0}, {"c": 2006, "d": "SCIE", "o": 474.0, "a": 474.3059, "dec": 0}, {"c": 2009, "d": "MATH", "o": 487.0, "a": 486.8883, "dec": 0}, {"c": 2009, "d": "READ", "o": 489.0, "a": 489.3349, "dec": 0}, {"c": 2012, "d": "MATH", "o": 487.0, "a": 487.0632, "dec": 0}, {"c": 2015, "d": "MATH", "o": 492.0, "a": 491.627, "dec": 0}, {"c": 2018, "d": "MATH", "o": 492.0, "a": 492.4874, "dec": 0}, {"c": 2022, "d": "MATH", "o": 472.0, "a": 471.9105, "dec": 0}, {"c": 2022, "d": "READ", "o": 477.0, "a": 476.5886, "dec": 0}, {"c": 2022, "d": "SCIE", "o": 484.0, "a": 484.3735, "dec": 0}, {"c": 2025, "d": "MATH", "o": 460.0, "a": 459.943, "dec": 0}, {"c": 2025, "d": "READ", "o": 462.0, "a": 462.0274, "dec": 0}, {"c": 2025, "d": "SCIE", "o": 482.0, "a": 481.716, "dec": 0}];const NS='http://www.w3.org/2000/svg',svg=document.getElementById('vc');let dom='MATH';
 const chips=[...document.querySelectorAll('[data-d]')];chips.forEach(c=>c.onclick=()=>{dom=c.dataset.d;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
 const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
 function draw(){svg.innerHTML='';const d=V.filter(r=>r.d===dom);const W=svg.clientWidth||600,H=330,L=44,R=14,T=16,B=40;
